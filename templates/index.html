@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Performance Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo">📚</div>
+      <div>
+        <h1>Student Performance Predictor</h1>
+        <p>Linear Regression Model &nbsp;·&nbsp; Python + Flask + ML</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Model Stats ── -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span class="stat-icon">🎯</span>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-r2">—</div>
+          <div class="stat-label">R² Score (Accuracy)</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📏</span>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-mae">—</div>
+          <div class="stat-label">Mean Absolute Error</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">📐</span>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-rmse">—</div>
+          <div class="stat-label">RMSE</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">🗂️</span>
+        <div class="stat-body">
+          <div class="stat-value" id="stat-n">—</div>
+          <div class="stat-label">Training Samples</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Predictor ── -->
+    <section class="predictor-card card">
+      <h2>🔮 Make a Prediction</h2>
+
+      <div class="input-group">
+        <label for="hours-input">Study Hours per Day</label>
+        <div class="slider-row">
+          <span class="slider-min">0h</span>
+          <input type="range" id="hours-input" min="0" max="12" step="0.5" value="5" />
+          <span class="slider-max">12h</span>
+        </div>
+        <div class="slider-val-display">
+          <span id="hours-display">5.0</span> hours / day
+        </div>
+      </div>
+
+      <div class="result-row">
+        <div class="result-marks">
+          <span id="marks-display">—</span>
+          <span class="marks-unit">%</span>
+        </div>
+        <div class="grade-badge" id="grade-badge">—</div>
+      </div>
+
+      <div class="equation-box" id="equation-box">
+        Move the slider to see the prediction…
+      </div>
+    </section>
+
+    <!-- ── Chart ── -->
+    <section class="chart-card card">
+      <h2>📊 Regression Visualisation</h2>
+      <div class="chart-legend">
+        <span><span class="dot blue"></span> Training data</span>
+        <span><span class="dot red"></span> Your prediction</span>
+        <span><span class="line-seg"></span> Regression line</span>
+      </div>
+      <div class="chart-wrapper">
+        <canvas id="regChart" role="img"
+          aria-label="Scatter chart of study hours vs marks with regression line"></canvas>
+      </div>
+    </section>
+
+    <!-- ── How it works ── -->
+    <section class="how-card card">
+      <h2>🧠 How It Works</h2>
+      <div class="steps">
+        <div class="step"><div class="step-num">1</div><div><strong>Data Collection</strong><br>25 real student records (hours studied → marks earned)</div></div>
+        <div class="step"><div class="step-num">2</div><div><strong>Model Training</strong><br>NumPy computes the best-fit line using Ordinary Least Squares</div></div>
+        <div class="step"><div class="step-num">3</div><div><strong>Prediction</strong><br>Flask receives your hours via a REST API and returns predicted marks</div></div>
+        <div class="step"><div class="step-num">4</div><div><strong>Visualisation</strong><br>Chart.js plots all data points, the regression line, and your result</div></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Built with Python · Flask · NumPy · Chart.js &nbsp;|&nbsp; A beginner ML project 🚀
+  </footer>
+
+  <script>
+    const MODEL = {{ model_info|safe }};
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

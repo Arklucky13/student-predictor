@@ -1,0 +1,230 @@
+/* ── Reset & Base ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --blue:    #185FA5;
+  --blue-lt: #E6F1FB;
+  --red:     #E24B4A;
+  --red-lt:  #FCEBEB;
+  --green:   #3B6D11;
+  --green-lt:#EAF3DE;
+  --amber:   #854F0B;
+  --amber-lt:#FAEEDA;
+  --gray:    #5F5E5A;
+  --gray-lt: #F1EFE8;
+  --text:    #1a1a18;
+  --text2:   #5F5E5A;
+  --border:  rgba(0,0,0,0.1);
+  --bg:      #F8F7F3;
+  --card:    #ffffff;
+  --radius:  12px;
+  --shadow:  0 1px 3px rgba(0,0,0,0.08);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+/* ── Header ──────────────────────────────────────────────────── */
+header {
+  background: var(--blue);
+  color: #fff;
+  padding: 1.5rem 2rem;
+}
+.header-inner {
+  max-width: 860px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.logo { font-size: 2.5rem; }
+header h1 { font-size: 1.4rem; font-weight: 600; }
+header p  { font-size: 0.85rem; opacity: 0.8; margin-top: 2px; }
+
+/* ── Main layout ──────────────────────────────────────────── */
+main {
+  max-width: 860px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+.card h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1.2rem; color: var(--text); }
+
+/* ── Stats grid ──────────────────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: var(--shadow);
+}
+.stat-icon { font-size: 1.6rem; }
+.stat-value { font-size: 1.5rem; font-weight: 700; color: var(--blue); }
+.stat-label { font-size: 0.75rem; color: var(--text2); margin-top: 2px; }
+
+/* ── Predictor ──────────────────────────────────────────── */
+.input-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text2);
+  margin-bottom: 0.5rem;
+}
+.slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider-min, .slider-max {
+  font-size: 0.78rem;
+  color: var(--text2);
+  width: 28px;
+}
+input[type="range"] {
+  flex: 1;
+  height: 6px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: var(--blue-lt);
+  border-radius: 3px;
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--blue);
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  transition: transform 0.1s;
+}
+input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.2); }
+.slider-val-display {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text2);
+  margin-top: 6px;
+}
+#hours-display {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+.result-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+}
+.result-marks {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+.marks-unit { font-size: 1.5rem; font-weight: 400; opacity: 0.5; }
+.grade-badge {
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding: 0.3rem 1rem;
+  border-radius: 8px;
+  letter-spacing: 0.03em;
+}
+.grade-A { background: var(--green-lt); color: var(--green); }
+.grade-B { background: var(--blue-lt);  color: var(--blue);  }
+.grade-C { background: var(--amber-lt); color: var(--amber); }
+.grade-D { background: var(--amber-lt); color: var(--amber); }
+.grade-F { background: var(--red-lt);   color: var(--red);   }
+
+.equation-box {
+  background: var(--gray-lt);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  font-family: 'Courier New', monospace;
+  font-size: 0.82rem;
+  color: var(--text2);
+}
+
+/* ── Chart ──────────────────────────────────────────────── */
+.chart-legend {
+  display: flex;
+  gap: 1.2rem;
+  font-size: 0.8rem;
+  color: var(--text2);
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+.dot {
+  display: inline-block;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  margin-right: 4px;
+  vertical-align: middle;
+}
+.dot.blue { background: #378ADD; }
+.dot.red  { background: #E24B4A; }
+.line-seg {
+  display: inline-block;
+  width: 18px; height: 2px;
+  background: var(--blue);
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.chart-wrapper { position: relative; width: 100%; height: 320px; }
+
+/* ── How it works ──────────────────────────────────────── */
+.steps { display: flex; flex-direction: column; gap: 1rem; }
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.step-num {
+  min-width: 32px; height: 32px;
+  background: var(--blue);
+  color: #fff;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.9rem;
+}
+.step strong { display: block; margin-bottom: 2px; }
+
+/* ── Footer ─────────────────────────────────────────────── */
+footer {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.8rem;
+  color: var(--text2);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 520px) {
+  .result-marks { font-size: 2.5rem; }
+  main { padding: 0 1rem; }
+  header { padding: 1rem; }
+}
